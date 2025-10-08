@@ -1,0 +1,19 @@
+import { Router } from "express";
+import { requireAuth } from "../middleware/auth.js";
+import {
+  createBlog,
+  getBlogs,
+  getBlogById,
+  updateBlog,
+  deleteBlog,
+} from "../controllers/blogs.controller.js";
+
+const router = Router();
+
+router.get("/", getBlogs);
+router.get("/:id", getBlogById);
+router.post("/", requireAuth, createBlog);
+router.put("/:id", requireAuth, updateBlog);
+router.delete("/:id", requireAuth, deleteBlog);
+
+export default router;
